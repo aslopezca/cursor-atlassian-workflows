@@ -1,0 +1,49 @@
+---
+description: How to connect and authenticate with Atlassian MCP for Jira/Confluence
+alwaysApply: true
+---
+
+# Atlassian MCP Setup
+
+## Getting the Cloud ID
+
+Before making any Jira/Confluence API calls, you must obtain the `cloudId`:
+
+```
+1. Call getAccessibleAtlassianResources with no arguments
+2. Extract the cloudId from the response (UUID format)
+3. Use this cloudId in all subsequent API calls
+```
+
+**Example Response:**
+```json
+{
+  "id": "b2985a31-c2c3-4b33-8934-2a0b0208063d",
+  "url": "https://yoursite.atlassian.net",
+  "name": "yoursite"
+}
+```
+
+## Required Parameters
+
+Most Atlassian MCP tools require:
+- `cloudId` - The UUID obtained from getAccessibleAtlassianResources
+- `projectKey` - The short key for the project (e.g., "AM", "PROJ")
+
+## Common Tool Patterns
+
+| Tool | Key Parameters |
+|------|----------------|
+| `getVisibleJiraProjects` | cloudId |
+| `createJiraIssue` | cloudId, projectKey, issueTypeName, summary |
+| `searchJiraIssuesUsingJql` | cloudId, jql |
+| `transitionJiraIssue` | cloudId, issueIdOrKey, transition.id |
+
+## Before Creating Issues
+
+Always check available issue types for a project first:
+```
+getJiraProjectIssueTypesMetadata(cloudId, projectIdOrKey)
+```
+
+Common issue types: Task, Epic, Subtask, Story, Bug (varies by project)

@@ -1,0 +1,56 @@
+---
+description: Connecting GitHub work to Jira tickets
+alwaysApply: true
+---
+
+# GitHub + Jira Workflow
+
+## Commit Messages
+
+Reference Jira tickets in commits:
+```
+git commit -m "$(cat <<'EOF'
+Brief description of changes
+
+Completes: AM-5, AM-6, AM-7
+EOF
+)"
+```
+
+## Linking Repos to Jira
+
+When creating a repo for a Jira project:
+1. Add link in README to Jira board
+2. Add comment to Jira ticket with repo URL
+3. Use consistent naming (e.g., repo matches project purpose)
+
+## Updating Jira After GitHub Work
+
+After completing GitHub tasks:
+1. Transition ticket to Done: `transitionJiraIssue`
+2. Add comment with details: `addCommentToJiraIssue`
+
+**Example Comment:**
+```markdown
+Repository created and pushed to GitHub: https://github.com/org/repo
+
+Initial commit includes:
+- README with project overview
+- Folder structure
+- LICENSE and CONTRIBUTING.md
+```
+
+## Repository Structure for Documentation Projects
+
+```
+repo/
+├── README.md           # Overview, prerequisites, quick start
+├── LICENSE             # MIT or Apache 2.0
+├── CONTRIBUTING.md     # How to contribute
+├── .gitignore
+├── prompts/            # Reusable prompts
+├── workflows/          # Process documentation
+├── guides/             # Setup and integration guides
+├── skills/             # Cursor SKILL.md files
+└── rules/              # Cursor RULE.md files
+```

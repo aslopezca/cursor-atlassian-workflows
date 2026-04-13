@@ -1,0 +1,58 @@
+---
+description: How to transition Jira tickets between statuses
+alwaysApply: true
+---
+
+# Jira Ticket Transitions
+
+## Get Available Transitions
+
+Before transitioning, get valid transition IDs:
+```
+getTransitionsForJiraIssue(cloudId, issueIdOrKey)
+```
+
+**Example Response:**
+```json
+{
+  "transitions": [
+    { "id": "11", "name": "To Do" },
+    { "id": "21", "name": "In Progress" },
+    { "id": "31", "name": "Done" }
+  ]
+}
+```
+
+## Transition an Issue
+
+```json
+{
+  "cloudId": "your-cloud-id",
+  "issueIdOrKey": "AM-5",
+  "transition": { "id": "31" }
+}
+```
+
+## Common Transition Patterns
+
+| From | To | Typical ID |
+|------|-----|------------|
+| To Do | In Progress | 21 |
+| In Progress | Done | 31 |
+| Any | To Do | 11 |
+
+**Note:** Transition IDs vary by project workflow. Always call `getTransitionsForJiraIssue` first.
+
+## Adding Comments After Transition
+
+Use `addCommentToJiraIssue` to document what was done:
+```json
+{
+  "cloudId": "your-cloud-id",
+  "issueIdOrKey": "AM-5",
+  "commentBody": "Completed: description of work done",
+  "contentFormat": "markdown"
+}
+```
+
+**Note:** The parameter is `commentBody`, not `body`.

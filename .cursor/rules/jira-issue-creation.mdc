@@ -1,0 +1,57 @@
+---
+description: Best practices for creating Jira issues via MCP
+alwaysApply: true
+---
+
+# Jira Issue Creation
+
+## Required Fields
+
+```json
+{
+  "cloudId": "uuid-from-getAccessibleAtlassianResources",
+  "projectKey": "AM",
+  "issueTypeName": "Task",
+  "summary": "Clear, concise title"
+}
+```
+
+## Creating Well-Structured Issues
+
+### Tasks
+```json
+{
+  "summary": "Action-oriented title",
+  "description": "What needs to be done.\n\n**Acceptance Criteria:**\n- Criterion 1\n- Criterion 2",
+  "contentFormat": "markdown"
+}
+```
+
+### Epics
+```json
+{
+  "issueTypeName": "Epic",
+  "summary": "High-level feature or initiative",
+  "description": "Overview of the epic scope and goals."
+}
+```
+
+### Linking to Parent Epic
+For team-managed projects, use `parent` field:
+```json
+{
+  "parent": "AM-1",
+  "issueTypeName": "Task",
+  "summary": "Task under epic"
+}
+```
+
+## Issue Type Validation
+
+Before creating issues, verify available types:
+1. Call `getJiraProjectIssueTypesMetadata`
+2. Check the `issueTypes` array for valid names
+3. Use exact names (case-sensitive): "Task", "Epic", "Subtask"
+
+**Common Error:** `"errors":{"issuetype":"Specify a valid issue type"}`
+**Fix:** Check project's available issue types - some projects don't have "Story"

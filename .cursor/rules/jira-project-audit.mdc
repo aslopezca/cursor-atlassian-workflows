@@ -1,0 +1,58 @@
+---
+description: How to audit Jira projects for health and activity
+alwaysApply: true
+---
+
+# Jira Project Audit
+
+## List All Projects
+
+```
+getVisibleJiraProjects(cloudId)
+```
+
+Returns all projects with keys, names, and issue types.
+
+## Query Project Activity
+
+Use JQL to get recent activity per project:
+```json
+{
+  "cloudId": "your-cloud-id",
+  "jql": "project = AM ORDER BY updated DESC",
+  "maxResults": 50,
+  "fields": ["summary", "status", "created", "updated", "assignee", "issuetype"]
+}
+```
+
+## Audit Metrics to Capture
+
+For each project, gather:
+- **Last Updated**: Most recent issue update date
+- **Issue Count**: Total issues in project
+- **Status Distribution**: How many in To Do, In Progress, Done
+- **Assignee Distribution**: Who's working on what
+
+## Identifying Stale Projects
+
+JQL for stale issues (not updated in 6+ months):
+```
+project = AM AND updated < -180d
+```
+
+## Activity Classification
+
+| Category | Criteria |
+|----------|----------|
+| Active | Updated within 30 days |
+| Semi-Stale | Updated 30-180 days ago |
+| Stale | Updated 180+ days ago |
+| Abandoned | No updates in 1+ year |
+
+## Audit Report Structure
+
+1. Executive Summary (% active vs stale)
+2. Per-project analysis (last update, issue counts, status)
+3. Key findings (stuck issues, unassigned tickets, single-dev risk)
+4. Recommendations (archive, consolidate, investigate)
+5. Follow-up questions for deeper investigation
